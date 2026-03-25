@@ -1,6 +1,4 @@
-/* 
-  Colors based on user request & reference images:
-*/
+
 :root {
     /* Base App Gradient */
     --bg-apricot: #FFD3AC;
@@ -53,7 +51,7 @@ body {
     padding: 20px;
 }
 
-/* --- Screen Management --- */
+
 .screen {
     display: none;
     flex-direction: column;
@@ -74,7 +72,7 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- General Button Styles --- */
+/* General Button Styles */
 .btn {
     font-family: 'Press Start 2P', monospace;
     cursor: pointer;
@@ -141,7 +139,7 @@ body {
     font-size: 14px;
 }
 
-/* --- Welcome Screen --- */
+/* Welcome Screen */
 .welcome-content {
     display: flex;
     flex-direction: column;
@@ -190,7 +188,7 @@ body {
     border: 2px solid var(--white);
 }
 
-/* --- Window Card (Settings & Timer & Welcome) --- */
+/* Window Card (Settings & Timer & Welcome) */
 .window-card {
     background: var(--grid-bg);
     border: 4px solid var(--white);
@@ -241,7 +239,7 @@ body {
     text-align: center;
 }
 
-/* --- Settings Screen --- */
+/* Settings Screen */
 .section-title {
     font-size: 16px;
     margin-bottom: 30px;
@@ -308,7 +306,7 @@ body {
     box-shadow: 0 0 0 var(--card-shadow);
 }
 
-/* --- Timer Screen --- */
+/* Timer Screen */
 .timer-status-row {
     display: flex;
     justify-content: space-between;
@@ -340,10 +338,10 @@ body {
     font-size: 72px;
     margin-bottom: 30px;
     filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.2));
-    display: inline-block; /* Required for transform */
+    display: inline-block;
 }
 
-/* Add a class specifically to trigger the spin animation */
+/* Spinning animation */
 .spin-animation {
     animation: spin 4s linear infinite;
 }
@@ -408,7 +406,7 @@ body {
     padding: 15px;
 }
 
-/* --- Responsive Design (Tablets & Mobile) --- */
+/* Responsive Design (Tablets & Mobile) */
 @media (max-width: 600px) {
     .app-container {
         padding: 10px;
@@ -441,7 +439,6 @@ body {
 
     .options-grid {
         gap: 10px;
-        /* Stack buttons into a single column on very small phones */
         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     }
 
