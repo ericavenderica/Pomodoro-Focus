@@ -407,3 +407,74 @@ body {
 .icon-only {
     padding: 15px;
 }
+
+/* --- Responsive Design (Tablets & Mobile) --- */
+@media (max-width: 600px) {
+    .app-container {
+        padding: 10px;
+    }
+
+    .window-content {
+        padding: 20px 15px;
+    }
+
+    /* Welcome Screen Scaling */
+    .main-title {
+        font-size: 24px;
+        padding: 12px 20px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .emoji-icon {
+        font-size: 40px;
+    }
+
+    /* Settings Screen Scaling */
+    .section-title {
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+
+    .options-grid {
+        gap: 10px;
+        /* Stack buttons into a single column on very small phones */
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .option-time {
+        font-size: 16px;
+    }
+
+    .option-desc {
+        font-size: 14px;
+    }
+
+    /* Timer Screen Scaling */
+    .timer-status-row {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .timer-display {
+        font-size: 48px;
+    }
+
+    .main-illustration {
+        font-size: 60px;
+    }
+
+    .controls-row {
+        gap: 10px;
+    }
+
+    .btn-control {
+        padding: 12px 15px;
+        font-size: 9px;
+    }
+}
