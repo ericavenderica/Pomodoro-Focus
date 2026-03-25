@@ -1,0 +1,409 @@
+/* 
+  Colors based on user request & reference images:
+*/
+:root {
+    /* Base App Gradient */
+    --bg-apricot: #FFD3AC;
+    --bg-peach: #FFB5AB;
+    
+    /* Settings / Window Colors */
+    --mauve-title: #C28E9E;
+    --mauve-pill: #C28E9E;
+    --grid-bg: #F4B8C6;
+    --grid-line: #D9A0AF;
+    --card-pink: #E3A7BB;
+    --card-shadow: #C68E9F;
+    
+    /* Timer specific */
+    --timer-pink: #D889A1;
+    --timer-pink-dark: #C27A9B;
+    
+    /* Generic */
+    --white: #FFFFFF;
+    --text-dark: #5C4840;
+    
+    /* Welcome screen specific colors */
+    --hot-pink: #FF1493;
+    --hot-pink-shadow: #D10074;
+    --magenta-grad-top: #FF33A1;
+    --magenta-grad-bottom: #D80073;
+    --subtitle-gray: #A9A9A9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background: linear-gradient(135deg, var(--bg-apricot), var(--bg-peach));
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+}
+
+.app-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+/* --- Screen Management --- */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- General Button Styles --- */
+.btn {
+    font-family: 'Press Start 2P', monospace;
+    cursor: pointer;
+    border: 2px solid var(--white);
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 12px;
+    color: var(--white);
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    transition: transform 0.1s, box-shadow 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:active {
+    transform: translateY(4px);
+}
+
+.btn-primary {
+    background: var(--gold);
+    box-shadow: 0 4px 0 var(--gold-shadow);
+    font-size: 16px;
+    padding: 16px 32px;
+    margin-top: 20px;
+}
+
+.btn-primary:active {
+    box-shadow: 0 0 0 var(--gold-shadow);
+}
+
+.btn-start {
+    background: var(--bg-apricot);
+    color: var(--text-dark);
+    box-shadow: 0 4px 0 var(--card-shadow);
+    border: 2px solid var(--white);
+    font-size: 16px;
+    padding: 16px 32px;
+    margin-top: 10px;
+    text-shadow: none;
+    border-radius: 12px;
+}
+
+.btn-start:active {
+    box-shadow: 0 0 0 var(--card-shadow);
+    transform: translateY(4px);
+}
+
+.btn-secondary {
+    background: var(--peach);
+    color: var(--text-dark);
+    text-shadow: none;
+    border-color: var(--text-dark);
+    box-shadow: 0 4px 0 var(--peach-shadow);
+    margin-top: 20px;
+}
+
+.btn-secondary:active {
+    box-shadow: 0 0 0 var(--peach-shadow);
+}
+
+.icon {
+    font-size: 14px;
+}
+
+/* --- Welcome Screen --- */
+.welcome-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icon-container {
+    display: inline-block;
+    border: 2px solid var(--white);
+    padding: 15px;
+    margin-bottom: 25px;
+    background: var(--card-pink);
+    border-radius: 8px;
+    box-shadow: 0 4px 0 var(--card-shadow);
+}
+
+.emoji-icon {
+    font-size: 48px;
+    filter: drop-shadow(2px 4px 0px rgba(0,0,0,0.1));
+    line-height: 1;
+}
+
+.main-title {
+    color: var(--white);
+    font-size: 32px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+    text-transform: capitalize;
+    background: var(--mauve-pill);
+    padding: 15px 25px;
+    border-radius: 20px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 4px 0 var(--card-shadow);
+}
+
+.subtitle {
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    background: var(--card-pink);
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 2px solid var(--white);
+}
+
+/* --- Window Card (Settings & Timer & Welcome) --- */
+.window-card {
+    background: var(--grid-bg);
+    border: 4px solid var(--white);
+    border-radius: 12px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.window-header {
+    background: var(--mauve-title);
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--white);
+}
+
+.window-title {
+    font-size: 12px;
+    color: var(--white);
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+.btn-close {
+    background: transparent;
+    border: 2px solid var(--white);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.window-content {
+    padding: 30px 20px;
+    background-color: var(--grid-bg);
+    /* Soft grid pattern */
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center top;
+    text-align: center;
+}
+
+/* --- Settings Screen --- */
+.section-title {
+    font-size: 16px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+    color: var(--white);
+    background: var(--mauve-pill);
+    padding: 12px 20px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 2px solid transparent;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 4px 0 var(--card-shadow);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.btn-option {
+    background: var(--card-pink);
+    border: 2px solid var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 0 var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-option:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--card-shadow);
+}
+
+.option-time {
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+.option-desc {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    color: var(--white);
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+.btn-back-settings {
+    background: var(--bg-apricot);
+    color: var(--text-dark);
+    text-shadow: none;
+    border: 2px solid var(--white);
+    border-radius: 12px;
+    padding: 12px 30px;
+    box-shadow: 0 4px 0 var(--card-shadow);
+    font-size: 12px;
+}
+
+.btn-back-settings:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--card-shadow);
+}
+
+/* --- Timer Screen --- */
+.timer-status-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.status-pill {
+    background: var(--white);
+    color: var(--mauve-title);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid var(--white);
+}
+
+.timer-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-illustration {
+    font-size: 72px;
+    margin-bottom: 30px;
+    filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.2));
+    display: inline-block; /* Required for transform */
+}
+
+/* Add a class specifically to trigger the spin animation */
+.spin-animation {
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.timer-display {
+    font-size: 56px;
+    margin-bottom: 20px;
+    text-shadow: 4px 4px 0px var(--card-shadow);
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background: var(--card-pink);
+    border-radius: 6px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border: 2px solid var(--white);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--bg-apricot);
+    width: 0%;
+    transition: width 1s linear;
+}
+
+.controls-row {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-control {
+    background: var(--card-pink);
+    border: 2px solid var(--white);
+    box-shadow: 0 4px 0 var(--card-shadow);
+    font-size: 10px;
+    padding: 15px 20px;
+    color: var(--white);
+}
+
+.btn-control:active {
+    box-shadow: 0 0 0 var(--card-shadow);
+    transform: translateY(4px);
+}
+
+.icon-only {
+    padding: 15px;
+}

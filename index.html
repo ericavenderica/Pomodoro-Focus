@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Focus</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍅</text></svg>">
+    <!-- Pixel & Retro Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="window-card">
+                <div class="window-header">
+                    <span class="window-title">Pomodoro Focus</span>
+                    <button class="btn-close" style="visibility: hidden;">x</button>
+                </div>
+                <div class="window-content welcome-content">
+                    <div class="icon-container">
+                        <div class="emoji-icon">🍅</div>
+                    </div>
+                    <h1 class="main-title">Pomodoro<br>Focus</h1>
+                    <p class="subtitle">Stay focused, stay cute!</p>
+                    <button id="btn-start" class="btn btn-start">
+                        <span class="icon">▶</span> Start
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen hidden">
+            <div class="window-card">
+                <div class="window-header">
+                    <span class="window-title">Pomodoro Focus</span>
+                    <button id="btn-close-settings" class="btn-close">x</button>
+                </div>
+                <div class="window-content settings-content">
+                    <h2 class="section-title">Choose Your Focus</h2>
+                    <div class="options-grid">
+                        <button class="btn btn-option" data-work="25" data-break="5">
+                            <span class="option-time">25/5</span>
+                            <span class="option-desc">25m work / 5m break</span>
+                        </button>
+                        <button class="btn btn-option" data-work="30" data-break="10">
+                            <span class="option-time">30/10</span>
+                            <span class="option-desc">30m work / 10m break</span>
+                        </button>
+                        <button class="btn btn-option" data-work="45" data-break="15">
+                            <span class="option-time">45/15</span>
+                            <span class="option-desc">45m work / 15m break</span>
+                        </button>
+                        <button class="btn btn-option" data-work="60" data-break="20">
+                            <span class="option-time">60/20</span>
+                            <span class="option-desc">60m work / 20m break</span>
+                        </button>
+                    </div>
+                    <button id="btn-back-settings" class="btn btn-back-settings">- Back</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Screen -->
+        <div id="timer-screen" class="screen hidden">
+            <div class="window-card">
+                <div class="window-header">
+                    <span class="window-title">Pomodoro Focus</span>
+                    <button id="btn-close-timer" class="btn-close">x</button>
+                </div>
+                <div class="window-content timer-content">
+                    <div class="timer-status-row">
+                        <div class="status-pill">
+                            <span id="mode-icon">💻</span>
+                            <span id="mode-text">Work Time</span>
+                        </div>
+                        <div class="status-pill">
+                            <span id="session-text">Session 1 of 4</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timer-body">
+                        <div class="main-illustration" id="main-illustration">💻</div>
+                        <div class="timer-display" id="time-display">25:00</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="controls-row">
+                            <button id="btn-play-pause" class="btn btn-control">
+                                <span class="icon">▶</span> Play
+                            </button>
+                            <button id="btn-skip" class="btn btn-control">
+                                <span class="icon">⏭</span> Skip
+                            </button>
+                            <button id="btn-sound" class="btn btn-control icon-only">🔊</button>
+                        </div>
+                    </div>
+                    
+                    <button id="btn-back-timer" class="btn btn-back-settings" style="margin-top: 20px; display: inline-block;">- Settings</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
